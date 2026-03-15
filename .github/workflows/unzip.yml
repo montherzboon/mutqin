@@ -9,16 +9,15 @@ on:
                       contents: write
                           steps:
                                 - uses: actions/checkout@v3
-                                      - name: Unzip and restructure
+                                      - name: Extract
                                               run: |
                                                         unzip mutqin.zip
                                                                   cp -r mutqin/* .
-                                                                            rm mutqin.zip
-                                                                                      rm -rf mutqin
-                                                                                            - name: Commit files
-                                                                                                    run: |
-                                                                                                              git config user.email "action@github.com"
-                                                                                                                        git config user.name "GitHub Action"
-                                                                                                                                  git add .
-                                                                                                                                            git commit -m "Extract project files" || exit 0
-                                                                                                                                                      git pushp
+                                                                            rm -rf mutqin mutqin.zip
+                                                                                  - name: Push
+                                                                                          run: |
+                                                                                                    git config user.email "action@github.com"
+                                                                                                              git config user.name "GitHub Action"
+                                                                                                                        git add .
+                                                                                                                                  git commit -m "extract" || exit 0
+                                                                                                                                            git push
