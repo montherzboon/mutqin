@@ -1,0 +1,24 @@
+name: Unzip Project
+on:
+  push:
+      branches: [main]
+      jobs:
+        unzip:
+            runs-on: ubuntu-latest
+                permissions:
+                      contents: write
+                          steps:
+                                - uses: actions/checkout@v3
+                                      - name: Unzip and restructure
+                                              run: |
+                                                        unzip mutqin.zip
+                                                                  cp -r mutqin/* .
+                                                                            rm mutqin.zip
+                                                                                      rm -rf mutqin
+                                                                                            - name: Commit files
+                                                                                                    run: |
+                                                                                                              git config user.email "action@github.com"
+                                                                                                                        git config user.name "GitHub Action"
+                                                                                                                                  git add .
+                                                                                                                                            git commit -m "Extract project files" || exit 0
+                                                                                                                                                      git pushp
